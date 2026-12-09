@@ -6,7 +6,6 @@ import torchcde
 import torchsde
 
 from torch import nn
-from signatory import logsignature_channels
 
 from .module import GRUD, TLSTM, PLSTM, TGLSTM, ODELSTM, GRU_dt, GRU_D, ODERNN
 from .attn_module import SAnD_layer, mTAN_layer, MIAM_layer
@@ -211,6 +210,16 @@ class ists_layer(nn.Module):
             self.seq_layer = NeuralCDE(func=vector_field, input_channels=self.coeff_dim,
                                        hidden_channels=self.hidden_dim, output_channels=self.hidden_dim, initial=True, control=control[self.model_name])
         elif self.model_name in ['neuralrde-1', 'neuralrde-2', 'neuralrde-3']:
+            try:
+                from signatory import logsignature_channels
+            except ModuleNotFoundError as error:
+                if error.name != "signatory":
+                    raise
+                raise ModuleNotFoundError(
+                    "Neural RDE requires signatory. Install a version compatible with PyTorch.",
+                    name="signatory",
+                ) from error
+
             self.coeff_dim = logsignature_channels(in_channels=self.input_dim, depth=int(self.model_name.split('-')[1]))
             vector_field = FinalTanh(input_channels=self.coeff_dim, hidden_channels=self.hidden_dim,
                                      hidden_hidden_channels=self.hidden_dim, num_hidden_layers=self.num_hidden_layers)
