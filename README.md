@@ -54,13 +54,13 @@ Please refer the [tutorial](https://github.com/yongkyung-oh/Stable-Neural-SDEs/t
 | Proposed Neural LNSDE | $dz(t) = \gamma(t, \tilde{z}(t); \theta_\gamma) \, dt + \sigma(t; \theta_\sigma) \, z(t) \, dW_t$ | [example](https://github.com/yongkyung-oh/Stable-Neural-SDEs/blob/main/tutorial/simple%20OU%20process%20-%20Neural%20LNSDE.ipynb) |
 | Proposed Neural GSDE | $\dfrac{dz(t)}{z(t)} = \gamma(t, \tilde{z}(t); \theta_\gamma) \, dt + \sigma(t; \theta_\sigma) \, dW_t$ | [example](https://github.com/yongkyung-oh/Stable-Neural-SDEs/blob/main/tutorial/simple%20OU%20process%20-%20Neural%20GSDE.ipynb) |
 
-**Deployment package:** The separately packaged implementation for new applications is available at [nde-for-ts/torch-ists](https://github.com/nde-for-ts/torch-ists).
+**Deployment package:** For new applications, see [nde-for-ts/torch-ists](https://github.com/nde-for-ts/torch-ists), a separately maintained standalone package with a different layout and contents.
 
 ---
 
 **Robustness to Missingness Experiment**:
 
-The code for these paper experiments is included in [`torch-ists/`](torch-ists/).
+To reproduce these paper experiments, use the experimental code bundled in [`torch-ists/`](torch-ists/).
 
 ---
 
